@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "SDK7 Template scene",
   "scripts": {
+    "prestart": "npm run dj:playlist",
+    "prebuild": "npm run dj:playlist",
+    "predeploy": "npm run dj:playlist",
     "start": "sdk-commands start",
     "deploy": "sdk-commands deploy",
     "build": "sdk-commands build",
+    "dj:playlist": "node scripts/generate-dj-playlist.cjs",
     "backend:start": "tsx render-backend/index.ts",
     "backend:dev": "tsx watch render-backend/index.ts",
     "upgrade-sdk": "npm install --save-dev @dcl/sdk@latest",

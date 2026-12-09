@@ -90,6 +90,10 @@ npm run deploy -- --target-content https://worlds-content-server.decentraland.or
 
 ---
 
+## 🎧 DJ Music
+
+Add MP3 mixes to `assets/Audio/DJ/`. The playlist is generated from that folder in alphabetical order whenever you run `npm run start`, `npm run build`, or `npm run deploy`. To refresh it manually before using Creator Hub, run `npm run dj:playlist` and then refresh the preview or publish build.
+
 ## 📂 Project Structure
 
 ```

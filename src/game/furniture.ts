@@ -313,7 +313,7 @@ export function buildDJBooth(houseEntity: Entity) {
     // 5. GIANT SCREEN BEHIND DJ
     // Removed because it blocks the rules board and looked like a giant solid pink block.
 
-    setupDJMusic(djGroup, playControls, houseEntity)
+    setupDJMusic(djGroup, playControls)
 }
 
 export function buildBraaiStand(houseEntity: Entity) {
