@@ -10,6 +10,7 @@ import {
     AvatarShape
 } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion, Color4, Color3 } from '@dcl/sdk/math'
+import { setupDJMusic } from './dj_music'
 
 function createBox(parent: Entity, pos: Vector3, scale: Vector3, color: Color4, rot: Quaternion = Quaternion.Identity()) {
     const ent = engine.addEntity()
@@ -175,6 +176,7 @@ export function buildDJBooth(houseEntity: Entity) {
     const createEmissive = (parent: Entity, pos: Vector3, scale: Vector3, col: Color4, isCyl = false, rot?: Quaternion) => {
         const ent = isCyl ? createCylinder(parent, pos, scale, col, rot) : createBox(parent, pos, scale, col, rot)
         Material.setPbrMaterial(ent, { albedoColor: col, emissiveColor: col, emissiveIntensity: 2.0 })
+        return ent
     }
 
     const djEquipGroup = engine.addEntity()
@@ -221,6 +223,7 @@ export function buildDJBooth(houseEntity: Entity) {
     createEmissive(djEquipGroup, mapPos(0.125, -0.10, mx_h + 0.005), mapScale(0.020, 0.020, 0.006), colCueOrange, true)
 
     // --- CDJs (CDJ-3000) ---
+    const playControls: Entity[] = []
     for (const offset of [-0.355, 0.355]) {
         const cw = 0.33, cd = 0.45, ch = 0.08
         createBox(djEquipGroup, mapPos(0, 0, ch/2, offset), mapScale(cw, cd, ch), colChassis)
@@ -247,7 +250,7 @@ export function buildDJBooth(houseEntity: Entity) {
         createCylinder(djEquipGroup, mapPos(-0.115, -0.145, ch + 0.003, offset), mapScale(0.032, 0.032, 0.004), colChassis)
         createEmissive(djEquipGroup, mapPos(-0.115, -0.145, ch + 0.006, offset), mapScale(0.026, 0.026, 0.004), colCueOrange, true)
         createCylinder(djEquipGroup, mapPos(-0.115, -0.185, ch + 0.003, offset), mapScale(0.036, 0.036, 0.004), colChassis)
-        createEmissive(djEquipGroup, mapPos(-0.115, -0.185, ch + 0.006, offset), mapScale(0.030, 0.030, 0.004), colPlayGreen, true)
+        playControls.push(createEmissive(djEquipGroup, mapPos(-0.115, -0.185, ch + 0.006, offset), mapScale(0.030, 0.030, 0.004), colPlayGreen, true))
 
         // Pitch Slider
         createBox(djEquipGroup, mapPos(0.125, -0.065, ch + 0.002, offset), mapScale(0.004, 0.12, 0.001), colChassis)
@@ -309,6 +312,8 @@ export function buildDJBooth(houseEntity: Entity) {
 
     // 5. GIANT SCREEN BEHIND DJ
     // Removed because it blocks the rules board and looked like a giant solid pink block.
+
+    setupDJMusic(djGroup, playControls)
 }
 
 export function buildBraaiStand(houseEntity: Entity) {

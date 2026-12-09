@@ -19,3 +19,5 @@ README.md
 *.rar
 *.md
 src
+# Keep the original 320 kbps source locally; the scene uses the compressed copy.
+assets/Audio/Jnr SA · Live at ROOTS IX  AfroHouse Mix - ROOTS — AfroHouse Experience.mp3
